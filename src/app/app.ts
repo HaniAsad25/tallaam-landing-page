@@ -1,13 +1,13 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ElementRef, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router'; // أضف هذا الاستيراد
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
   standalone: true,
-  imports: [CommonModule]
+  imports: [CommonModule, RouterModule]
 })
 export class App implements OnInit, OnDestroy, AfterViewInit {
   @ViewChild('loadingVideo', { static: false }) loadingVideoRef!: ElementRef<HTMLVideoElement>;
@@ -59,7 +59,7 @@ export class App implements OnInit, OnDestroy, AfterViewInit {
   ];
 
   // أضف الـ Router في constructor
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   ngOnInit() {
     // Start loading sequence only if not completed before
@@ -90,10 +90,10 @@ export class App implements OnInit, OnDestroy, AfterViewInit {
   // Add scroll event listener to update navbar style
   private setupNavbarScrollEffect(): void {
     if (typeof window === 'undefined') return;
-    
+
     const navbar = document.querySelector('.navbar') as HTMLElement;
     const whiteSections = document.querySelectorAll('.white-section');
-    
+
     if (!navbar) return;
 
     const handleScroll = () => {
@@ -142,7 +142,7 @@ export class App implements OnInit, OnDestroy, AfterViewInit {
 
   ngOnDestroy() {
     this.stopCarousel();
-    
+
     // Clean up the scroll event listener when component is destroyed
     if (this.cleanupNavbarScroll) {
       this.cleanupNavbarScroll();

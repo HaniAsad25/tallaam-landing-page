@@ -4,7 +4,7 @@
 
 import { Routes } from '@angular/router';
 import { App } from './app';
-import { PrivacyPolicyFullComponent } from './privacy-policy-full/privacy-policy-full.component';
+import { PrivacyPolicyFullComponent } from './privacy-policy-full/privacy-policy-full';
 
 export const routes: Routes = [
   { path: '', component: App },
