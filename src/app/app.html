@@ -1,0 +1,347 @@
+<!-- Loading Screen -->
+<div class="loading-screen" [class.hidden]="!isLoading()">
+  <div class="loading-content">
+    <div class="logo-animation">
+      <div class="logo-circle">
+        <video #loadingVideo
+               class="loading-video"
+               autoplay
+               muted
+               playsinline
+               preload="auto"
+               webkit-playsinline
+               x5-playsinline
+               (loadeddata)="onVideoLoaded($event)"
+               (canplay)="onVideoCanPlay($event)"
+               (error)="onVideoError($event)"
+               (ended)="onVideoEnded($event)">
+          <source src="/assets/videos/graphic tallam.mp4" type="video/mp4">
+          <!-- Fallback image if video fails to load -->
+          <img class="loading-logo" src="/assets/images/tallam-logo.png" alt="Tallam Logo" />
+        </video>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E-Learning Landing Page -->
+<div class="landing-page" [class.hidden]="isLoading()">
+  <!-- Header Section -->
+  <header class="header">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <!-- Logo Section -->
+        <div class="nav-left">
+          <div class="logo-brand">
+            <img class="brand-logo" src="/assets/images/tallam-logo.png"
+                 (error)="onLogoError($event)"
+                 alt="شعار تعلّم" />
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Menu -->
+        <ul class="nav-menu desktop-menu">
+          <li><a href="#home" class="nav-link active" (click)="navigateToSection('home', $event)">الرئيسية</a></li>
+          <li><a href="#service" class="nav-link" (click)="navigateToSection('service', $event)">الدورات</a></li>
+          <li><a href="#about" class="nav-link" (click)="navigateToSection('about', $event)">من نحن</a></li>
+          <li><a href="#contact" class="nav-link" (click)="navigateToSection('contact', $event)">اتصل بنا</a></li>
+        </ul>
+
+        <!-- Download Button -->
+        <a href="#home" class="download-nav-btn" (click)="navigateToSection('home', $event)">
+          حمّل الآن
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-menu-toggle" (click)="toggleMenu()" [attr.aria-label]="isMenuOpen() ? 'Close menu' : 'Open menu'">
+          <span class="hamburger-line" [class.active]="isMenuOpen()"></span>
+          <span class="hamburger-line" [class.active]="isMenuOpen()"></span>
+          <span class="hamburger-line" [class.active]="isMenuOpen()"></span>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div class="mobile-dropdown" [class.active]="isMenuOpen()">
+        <ul class="mobile-nav-menu">
+          <li><a href="#home" class="nav-link active" (click)="navigateToSection('home', $event)">الرئيسية</a></li>
+          <li><a href="#service" class="nav-link" (click)="navigateToSection('service', $event)">الدورات</a></li>
+          <li><a href="#about" class="nav-link" (click)="navigateToSection('about', $event)">من نحن</a></li>
+          <li><a href="#contact" class="nav-link" (click)="navigateToSection('contact', $event)">اتصل بنا</a></li>
+        </ul>
+
+        <!-- Download Button for Mobile -->
+        <a href="#home" class="download-nav-btn mobile" (click)="navigateToSection('home', $event)">
+          حمّل الآن
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- SVG Definitions for Google Play gradient -->
+  <svg width="0" height="0" style="position: absolute;">
+    <defs>
+      <linearGradient id="google-play-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#00D7FE;stop-opacity:1" />
+        <stop offset="25%" style="stop-color:#00A3E0;stop-opacity:1" />
+        <stop offset="50%" style="stop-color:#34A853;stop-opacity:1" />
+        <stop offset="75%" style="stop-color:#FBBC04;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#EA4335;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1 class="hero-title">منصّة تَعلّم</h1>
+          <h2 class="hero-subtitle">طرق التعلم عن بعد</h2>
+          <p class="hero-description">
+            منصة تعليمية متطورة تقدم أفضل الدورات التدريبية والتعليمية عبر الإنترنت مع خبراء متخصصين في جميع المجالات التعليمية والتقنية.
+          </p>
+          <div class="hero-hashtag"></div>
+
+          <!-- Download Buttons -->
+          <div class="download-buttons">
+            <a href="#" class="app-download-btn app-store-btn">
+              <div class="download-btn-content">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                </svg>
+                <div class="btn-text">
+                  <span class="download-text">{{ 'Download on the' }}</span>
+                  <span class="store-name">{{  'App Store' }}</span>
+                </div>
+              </div>
+            </a>
+            <a href="#" class="app-download-btn google-play-btn">
+              <div class="download-btn-content">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+                </svg>
+                <div class="btn-text">
+                  <span class="download-text">{{  'Get it on' }}</span>
+                  <span class="store-name">{{  'Google Play' }}</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" (mousemove)="onHeroMouseMove($event)" (mouseenter)="onHeroEnter()" (mouseleave)="onHeroLeave()">
+        <div class="hero-image-container" [style.transform]="heroTransform()">
+          <img src="/assets/images/hero-online-education.png"
+               alt="Online Education - Laptop with graduation cap and books" class="hero-image">
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- Carousel Section -->
+  <section class="carousel-section white-section" id="service" dir="rtl">
+    <div class="carousel-container">
+      <div class="section-header">
+        <h2>الدورات المميزة</h2>
+        <p>اكتشف أشهر المسارات التعليمية المصممة من قبل مدربين خبراء</p>
+      </div>
+
+      <!-- Desktop Carousel with Side Controls -->
+      <div class="carousel-with-controls desktop-controls">
+        <button class="carousel-btn prev" (click)="goPrev()" aria-label="الشريحة السابقة">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+
+        <div class="carousel-wrapper" (mouseenter)="pauseCarousel()" (mouseleave)="resumeCarousel()">
+          <div class="carousel-track" [style.transform]="'translateX(' + (currentSlide() * 100) + '%)'">
+            @for (slide of carouselSlides; track slide.title; let i = $index) {
+              <div class="carousel-slide">
+                <div class="slide-content">
+                  <div class="slide-info">
+                    <h3>{{ slide.title }}</h3>
+                    <p>{{ slide.description }}</p>
+                  </div>
+                  <div class="slide-image">
+                    <img [src]="slide.image" [alt]="slide.title">
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <button class="carousel-btn next" (click)="goNext()" aria-label="الشريحة التالية">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Carousel with On-Screen Controls -->
+      <div class="mobile-controls">
+        <div class="carousel-wrapper" (mouseenter)="pauseCarousel()" (mouseleave)="resumeCarousel()">
+          <div class="carousel-track" [style.transform]="'translateX(' + (currentSlide() * 100) + '%)'">
+            @for (slide of carouselSlides; track slide.title; let i = $index) {
+              <div class="carousel-slide">
+                <div class="slide-content">
+                  <div class="slide-info">
+                    <h3>{{ slide.title }}</h3>
+                    <p>{{ slide.description }}</p>
+                  </div>
+                  <div class="slide-image">
+                    <img [src]="slide.image" [alt]="slide.title">
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Mobile Navigation Buttons -->
+          <button class="carousel-btn mobile prev" (click)="goPrev()" aria-label="الشريحة السابقة">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+
+          <button class="carousel-btn mobile next" (click)="goNext()" aria-label="الشريحة التالية">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Carousel Indicators - Outside the carousel -->
+      <div class="carousel-indicators">
+        @for (slide of carouselSlides; track slide.title; let i = $index) {
+          <button
+            class="indicator"
+            [class.active]="currentSlide() === i"
+            (click)="goToAndResume(i)"
+            [attr.aria-label]="'Go to slide ' + (i + 1)">
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section white-section">
+    <div class="content-container">
+      <div class="content-left">
+        <h2 class="main-heading">من نحن</h2>
+        <h4><p class="description">نحن منصة تعليمية رقمية متكاملة تهدف إلى تسهيل وصول طلاب الجامعات إلى محاضرات وأساتذة متخصصين في مختلف مجالات التعليم العالي. نوفر محتوى أكاديمي موثوق ومنسق بطريقة منظمة، لنمكّن الطلاب من التعلم بفعالية في أي وقت ومن أي مكان.</p></h4>
+      </div>
+      <div class="content-right">
+        <div class="about-image-frame">
+          <img
+            class="about-image"
+            src="/assets/images/Asset 6-8.png"
+            alt="شعار تعلّم"
+            style="width: 100%; height: 100%; object-fit: contain;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact" dir="rtl" lang="ar">
+    <div class="footer-container">
+      <div class="footer-content">
+        <!-- Company Info -->
+        <div class="footer-section">
+          <div class="footer-brand">
+            <h3>تَعلّم</h3>
+            <p>نُمكّن المتعلمين حول العالم بتعليم عالي الجودة وتجارب تَعلُّم مبتكرة.</p>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h4>روابط سريعة</h4>
+          <ul class="quick-links">
+            <li>
+              <a href="#home" (click)="navigateToSection('home', $event)">
+                <svg class="link-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                <span>الرئيسية</span>
+              </a>
+            </li>
+            <li>
+              <a href="#service" (click)="navigateToSection('service', $event)">
+                <svg class="link-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+                </svg>
+                <span>الدورات</span>
+              </a>
+            </li>
+            <li>
+              <a href="#about" (click)="navigateToSection('about', $event)">
+                <svg class="link-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+                <span>من نحن</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" (click)="navigateToSection('contact', $event)">
+                <svg class="link-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <span>اتصل بنا</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-section">
+          <h4>معلومات التواصل</h4>
+          <div class="contact-info">
+            <p class="contact-item">
+              <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+              <span><strong>الهاتف:</strong> <span dir="ltr">+963 935 961 078</span></span>
+            </p>
+            <p class="contact-item">
+              <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              <span><strong>البريد الإلكتروني:</strong> info@tallaam.com</span>
+            </p>
+            <p class="contact-item">
+              <svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <span><strong>العنوان:</strong> Syria, Damascus</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>
+          © 2025 تعلّم. جميع الحقوق محفوظة. |
+          <a routerLink="/privacy-policy" class="footer-link">سياسة الخصوصية</a> |
+          <a href="#" class="footer-link" (click)="openTermsOfService($event)">شروط الخدمة</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" [class.show]="showBackToTop()" (click)="scrollToTop()" aria-label="العودة للأعلى">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 19V5M12 5L5 12M12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>

@@ -1,0 +1,37 @@
+/* Global font faces: AlQabas family from public/assets/fonts */
+@font-face {
+  font-family: 'AlQabas';
+  src: url('/assets/fonts/ArbFONTS-19307-alqabas-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AlQabas';
+  src: url('/assets/fonts/ArbFONTS-19306-alqabas-light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AlQabas';
+  src: url('/assets/fonts/ArbFONTS-19305-alqabas-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --app-font-sans: 'AlQabas', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html, body {
+  font-family: var(--app-font-sans);
+}
+
+/* Ensure form controls inherit the global font */
+button, input, select, textarea {
+  font-family: inherit;
+}
